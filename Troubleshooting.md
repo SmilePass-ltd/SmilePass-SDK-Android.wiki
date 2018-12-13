@@ -1,17 +1,19 @@
 # Troubleshooting
 
-Following are the some common problems and their troubleshooting steps-
+Following are some common problems and their troubleshooting steps-
 
-### 1. Problem of okhttp conflict
+### 1. The problem of okhttp conflict
 
 If you get following problem-
+
 `Error:Program type already present: okhttp3.internal.ws.RealWebSocket`
 
 Add following lines in your app level build.gradle-
-configurations.all {
-    // OkHttp 3.5.0+ includes the websockets API, so we need this to prevent a conflict
-    exclude module: 'okhttp-ws'
-}
+
+`configurations.all {`
+`// OkHttp 3.5.0+ includes the websockets API, so we need this to prevent a conflict`
+`exclude module: 'okhttp-ws'`
+`}`
 
 ### 2. Build failure
 
