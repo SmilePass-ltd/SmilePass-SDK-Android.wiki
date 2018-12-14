@@ -1,3 +1,198 @@
-The SmilePass SDK has following functions-
-* User registration
-* User verification
+## Get Started
+
+Before reading this tutorial, we assume you have integrated SmilePass SDK to your Android application.
+If you have not integrated it yet, please read [SDK Setup Guide](https://github.com/SmilePass-ltd/SmilePass-SDK-Android/wiki/SmilePass-SDK-Setup).
+
+
+## Basic Setup-
+
+### Step 1. Instantiate SmilePass client
+Create an instance of SmilePass rest client and pass a valid API Key as follows:
+```java
+SmilePassClient smilePassClient = new SmilePassRestClient("{{API_KEY}}");
+```
+
+### Step 2. Handle ClientException
+You need to handle `ClientException` for creating an instance and calling any method of SmilePass-
+```java
+try {
+    SmilePassClient smilePassClient = new SmilePassRestClient("{{API_KEY}}");
+} catch (ClientException e) {
+    e.printStackTrace();
+    ClientError clientError = e.error;
+}
+```
+
+***
+
+
+## Features of SDK-
+SmilePass SDK supports two main features-
+* [User registration](https://github.com/SmilePass-ltd/SmilePass-SDK-Android/wiki/SmilePass-Tutorials/#user-registration)
+* [User verification](https://github.com/SmilePass-ltd/SmilePass-SDK-Android/wiki/SmilePass-Tutorials/#user-verification)
+
+## User Registration
+You would use this feature where you need to register a new user with face images.
+There are a number of configurable steps of registration i.e. document, selfie etc.
+
+### Step 1. Call register method
+Call register method with the instance of `SmilePassClient`. For example-
+```java
+smilePassClient.register(getRegistrationJson(), this);
+```
+where,
+`getRegistrationJson()` returns the instance of `JSONObject` and the second argument is the callback listener.
+The details of JSONObject is discussed later in this document.
+
+### Step 2. Implement callback listener
+The last parameter of this method is callback listener. Implement 
+`OnRegistrationResponseListener` listener as follows:
+```java
+public class MainActivity extends AppCompatActivity implements OnRegistrationResponseListener {
+...
+}
+```
+
+and override callback method as follows:
+```java
+@Override
+public void onRegistrationResponse(JSONObject jsonObject, Throwable throwable) {
+    if (throwable != null) {
+       if (throwable instanceof ServerException) {
+          ServerError serverError = ((ServerException) throwable).error;
+          Log.e(TAG, "onRegistrationResponse(): error=" + serverError.toString());
+       } else {
+          Log.e(TAG, "onRegistrationResponse(): error=" + throwable.getMessage());
+       }
+    } else {
+          Log.i(TAG, "onRegistrationResponse(): json=" + jsonObject);
+    }
+}
+```
+
+### Step 3. Register with step "document"
+To register a user with personal documents i.e. driving license, the first step will be "document". Following is the example JSON to register a user's documents:
+```java
+private JSONObject getRegistrationJson() {
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("step", "document");
+            jsonObject.put("uniqueKey", "testuniquekey@email.com");
+            jsonObject.put("documentId", "3");
+            jsonObject.put("frontImageUrl", "https://sampleImageUrl.com/frontImage.jpg");
+            jsonObject.put("backImageUrl", "https://sampleImageUrl.com/backImage.jpg");
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+        return jsonObject;
+}
+```
+
+where `documentId` 3 is for driving license. Find the details of supported documents and their IDs [here]().
+
+### Step 4. Register with step "selfie"
+This is the mandatory and last step to register a new user. Here you need to send selfie(s) of the user. The example JSON of this step is as follows:
+```java
+private JSONObject getRegistrationJson() {
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("step", "selfie");
+            jsonObject.put("uniqueKey", "testuniquekey@email.com");
+            JSONArray jsonArray = new JSONArray();
+            jsonArray.put("https://sampleImageUrl.com/testSelfie1.jpg");
+            jsonArray.put("https://sampleImageUrl.com/testSelfie2.jpg");
+            jsonObject.put("imageUrls", jsonArray);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+        return jsonObject;
+}
+```
+
+If you get a JSON like this-
+```json
+{
+"message": "Your request for registration has been submitted successfully"
+}
+```
+
+means, the registration request is submitted successfully. SmilePass is processing this request and will call webhook URL provided by you in the SmilePass dashboard.
+If you are not aware of webhook in SmilePass, please visit [SmilePass Webhook]().
+
+If there is an error in registration, an exception will be thrown which you can handle as described in callback method above.
+
+## User verification
+You would use this feature where you are a service provider who knows the unique ID you want to authenticate against, but nothing else. SmilePass will handle the entire end-to-end process of authenticating the user.
+
+### Step 1. Call verify method
+Call verify method with the instance of `SmilePassClient`. For example-
+```java
+smilePassClient.verify(getVerificationJson(), this);
+```
+where,
+`getVerificationJson()` returns the instance of `JSONObject` and the second argument is the callback listener.
+The details of JSONObject is discussed later in this document.
+
+### Step 2. Implement callback listener
+The last parameter of this method is callback listener. Implement 
+`OnVerificationResponseListener` listener as follows:
+```java
+public class MainActivity extends AppCompatActivity implements OnVerificationResponseListener {
+...
+}
+```
+
+and override the callback method as follows:
+```java
+@Override
+public void onVerificationResponse(JSONObject jsonObject, Throwable throwable) {
+    if (throwable != null) {
+       if (throwable instanceof ServerException) {
+          ServerError serverError = ((ServerException) throwable).error;
+          Log.e(TAG, "onVerificationResponse(): error=" + serverError.toString());
+       } else {
+          Log.e(TAG, "onVerificationResponse(): error=" + throwable.getMessage());
+       }
+    } else {
+          Log.i(TAG, "onVerificationResponse(): json=" + jsonObject);
+    }
+}
+```
+
+### Step 3. Verification JSON
+Following is the example JSON of verification method-
+```java
+public JSONObject getVerificationJson() {
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("uniqueKey", "testuniquekey@email.com");
+            jsonObject.put("imageUrl", "https://sampleImageUrl.com/testSelfie.jpg");
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+        return jsonObject;
+}
+```
+
+### Step 4. Handle Response
+On `onVerificationResponse()` method, you will get following JSON:
+
+If face matched successfully-
+```json
+{
+"status": true,
+"confidenceScore": 0.85
+}
+```
+
+If face is not matched-
+```json
+{
+"status": false,
+"message": "Face not match",
+"confidenceScore": 0.21296
+}
+```
+where, `confidenceScore` tells how likely two faces belong to the same person.
+
+If there is an error in verification, an exception will be thrown which you can handle as described in callback method above.
