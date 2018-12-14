@@ -1,4 +1,5 @@
 # Get Started
+[ ![Latest Version](https://api.bintray.com/packages/smilepass-ltd/maven/com.smilepass.mobilesdk/images/download.svg) ](https://bintray.com/smilepass-ltd/maven/com.smilepass.mobilesdk/_latestVersion)
 
 This guide is a quick start to add SmilePass biometric verification to an Android app. Android Studio is the recommended development environment for building an app with the SmilePass SDK for Android.
 
@@ -17,8 +18,9 @@ Add SmilePass Android SDK to your project. To do this, add the following depende
 ```gradle
 implementation 'com.smilepass.mobilesdk:smilepass:{latest-version}'
 ```
-The latest version can be found [here](https://github.com/SmilePass-ltd/SmilePass-SDK-Android/releases),
-or directly find it from [Bintray](https://bintray.com/smilepass-ltd/maven/com.smilepass.mobilesdk).
+
+The latest version can be found at the stop of this file.
+You can find all versions directly from [Bintray](https://bintray.com/smilepass-ltd/maven/com.smilepass.mobilesdk).
 
 ### Step 2. Add permission
 Add `android.permission.INTERNET` permission in your application's `AndroidManifest.xml`.
