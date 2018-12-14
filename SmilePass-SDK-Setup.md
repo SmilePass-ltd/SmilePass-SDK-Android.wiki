@@ -13,7 +13,7 @@ Your application needs an API key to access the features of SmilePass SDK. You c
 To get API KEY, [Contact](https://smile-pass.com/contact) SmilePass
 
 
-# Steps to integrate SmilePass
+# Add SmilePass to your app
 
 ### Step 1. Add SmilePass dependency
 Add SmilePass Android SDK to your project. To do this, add the following dependency in your app level build.gradle file-
@@ -74,4 +74,4 @@ public void onRegistrationResponse(JSONObject jsonObject, Throwable throwable) {
 ```
 
 You are all set to use SmilePass. For the detailed information on how to register and verify a user using
-SmilePass, read [SmilePass Tutorial]().
+SmilePass, read [SmilePass Tutorial](https://github.com/SmilePass-ltd/SmilePass-SDK-Android/wiki/SmilePass-Tutorials).
