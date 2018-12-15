@@ -196,3 +196,19 @@ If face is not matched-
 where, `confidenceScore` tells how likely two faces belong to the same person.
 
 If there is an error in verification, an exception will be thrown which you can handle as described in callback method above.
+
+## Common Error
+
+There are two types of exceptions-
+* **ClientException-** You need to handle this while instantiating SmilePass client and calling any feature method. SDK will raise this exception if there is any error found at client side.
+* **ServerException-** You will get this in the callback method when there is any error from server side. 
+
+Following are some common error codes and their meanings-
+
+| Error Code  | Description |
+| ------------- | ------------- |
+| INVALID_API_KEY  | When user is passing blank or invalid API Key to create SmilePass client  |
+| JSON_ERROR  | When user is sending empty JSON object  |
+| BAD_REQUEST | When some mandatory parameter is missing in request JSON |
+| USER_NOT_FOUND| When user is not registered that you are trying to verify|
+| UNKNOWN_ERROR| Any other unexpected error|
