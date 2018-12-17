@@ -116,7 +116,7 @@ If you get a JSON like this-
 }
 ```
 
-means, the registration request is submitted successfully. SmilePass is processing this request and will call webhook URL provided by you in the SmilePass dashboard.
+that means, the registration request is submitted successfully. SmilePass is processing this request and will `POST` final result to webhook URL provided by you in the SmilePass dashboard.
 If you are not aware of webhook in SmilePass, please visit [SmilePass Webhook]().
 
 If there is an error in registration, an exception will be thrown which you can handle as described in callback method above.
@@ -197,18 +197,18 @@ where, `confidenceScore` tells how likely two faces belong to the same person.
 
 If there is an error in verification, an exception will be thrown which you can handle as described in callback method above.
 
-## Common Error
+## Common Errors
 
 There are two types of exceptions-
-* **ClientException-** You need to handle this while instantiating SmilePass client and calling any feature method. SDK will raise this exception if there is any error found at client side.
-* **ServerException-** You will get this in the callback method when there is any error from server side. 
+* **ClientException-** You need to handle this while instantiating SmilePass client and calling any feature method. SDK will raise this exception if there is any error found at the client side.
+* **ServerException-** You will get this in the callback method when there is an error from the server side. 
 
 Following are some common error codes and their meanings-
 
 | Error Code  | Description |
 | ------------- | ------------- |
-| INVALID_API_KEY  | When user is passing blank or invalid API Key to create SmilePass client  |
-| JSON_ERROR  | When user is sending empty JSON object  |
+| INVALID_API_KEY  | When the user is passing blank or invalid API Key to create SmilePass client  |
+| JSON_ERROR  | When the user is sending empty JSON object  |
 | BAD_REQUEST | When some mandatory parameter is missing in request JSON |
-| USER_NOT_FOUND| When user is not registered that you are trying to verify|
+| USER_NOT_FOUND| When the user is not registered that you are trying to verify|
 | UNKNOWN_ERROR| Any other unexpected error|
