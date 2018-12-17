@@ -98,6 +98,7 @@ private JSONObject getRegistrationJson() {
         try {
             jsonObject.put("step", "selfie");
             jsonObject.put("uniqueKey", "testuniquekey@email.com");
+            jsonObject.put("callbackUrl","http://your_webhook_url.com/payload"); //optional
             JSONArray jsonArray = new JSONArray();
             jsonArray.put("https://sampleImageUrl.com/testSelfie1.jpg");
             jsonArray.put("https://sampleImageUrl.com/testSelfie2.jpg");
@@ -116,8 +117,7 @@ If you get a JSON like this-
 }
 ```
 
-that means, the registration request is submitted successfully. SmilePass is processing this request and will `POST` final result to webhook URL provided by you in the SmilePass dashboard.
-If you are not aware of webhook in SmilePass, please visit [SmilePass Webhook]().
+that means, the registration request is submitted successfully. SmilePass is processing this request and will `POST` final json result to webhook URL provided by you in the `callbackUrl` parameter.
 
 If there is an error in registration, an exception will be thrown which you can handle as described in callback method above.
 
