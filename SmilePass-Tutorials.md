@@ -89,6 +89,8 @@ private JSONObject getRegistrationJson() {
 ```
 
 where `documentId` 3 is for driving license. Find the details of supported documents and their IDs [here]().
+<br/>
+**Note-** For posting images, we support image URLs only. Base64 or any other format is not supported in any feature method. 
 
 ### Step 4. Register with step "selfie"
 This is the mandatory and last step to register a new user. Here you need to send selfie(s) of the user. The example JSON of this step is as follows:
