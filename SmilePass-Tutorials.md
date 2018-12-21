@@ -11,6 +11,13 @@ Create an instance of SmilePass rest client and pass a valid API Key as follows:
 ```java
 SmilePassClient smilePassClient = new SmilePassRestClient("{{API_KEY}}");
 ```
+If you want to set server base URL of different environment i.e. dev server during development time,
+ you can pass it in second argument as follows:
+```java
+SmilePassClient smilePassClient = new SmilePassRestClient("{{API_KEY}}", "{{SERVER_URL}}");
+```
+The default server URL is the production URL.
+
 
 ### Step 2. Handle ClientException
 You need to handle `ClientException` for creating an instance and calling any method of SmilePass-
@@ -88,8 +95,13 @@ private JSONObject getRegistrationJson() {
 }
 ```
 
-where `documentId` 3 is for driving license. Find the details of supported documents and their IDs [here]().
-<br/>
+where `documentId` 3 is for driving license. The list of supported documents, their document IDs and required image URL parameters are as follows:
+
+| Document  | ID | Required Images |
+| ------------- | :-------------: | ------------- |
+| Passport  | 1  | `frontImageUrl` |
+| Driving License  | 3  | `frontImageUrl`, `backImageUrl` |
+
 **Note-** For posting images, we support image URLs only. Base64 or any other format is not supported in any feature method. 
 
 ### Step 4. Register with step "selfie"
@@ -195,8 +207,9 @@ If face is not matched-
 "confidenceScore": 0.21296
 }
 ```
-where, `confidenceScore` tells how likely two faces belong to the same person.
-
+where `confidenceScore` tells how likely two faces belong to the same person.
+Value of `confidenceScore` ranges between 0 to 1. The higher the confidence, the more similar are two faces.
+The recommended value of `confidenceScore` is 0.6 to match two faces.
 If there is an error in verification, an exception will be thrown which you can handle as described in callback method above.
 
 ## Common Errors
@@ -212,5 +225,6 @@ Following are some common error codes and their meanings-
 | INVALID_API_KEY  | When the user is passing blank or invalid API Key to create SmilePass client  |
 | JSON_ERROR  | When the user is sending empty JSON object  |
 | BAD_REQUEST | When some mandatory parameter is missing in request JSON |
+| INVALID_SERVER_URL | When the user is passing invalid server URL in SmilePass client |
 | USER_NOT_FOUND| When the user is not registered that you are trying to verify|
 | UNKNOWN_ERROR| Any other unexpected error|
