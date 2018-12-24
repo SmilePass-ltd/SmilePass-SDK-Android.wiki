@@ -41,6 +41,7 @@ SmilePass SDK supports two main features-
 ## User Registration
 You would use this feature where you need to register a new user with face images.
 There are a number of configurable steps of registration i.e. document, selfie etc.
+Selfie is the last and mandatory step. Other steps can be optional or mandatory as per the configuration of your company.
 
 ### Step 1. Call register method
 Call register method with the instance of `SmilePassClient`. For example-
@@ -227,4 +228,5 @@ Following are some common error codes and their meanings-
 | BAD_REQUEST | When some mandatory parameter is missing in request JSON |
 | INVALID_SERVER_URL | When the user is passing invalid server URL in SmilePass client |
 | USER_NOT_FOUND| When the user is not registered that you are trying to verify|
+| INTERNAL_SERVER_ERROR | When there is some out of control problem from the server side |
 | UNKNOWN_ERROR| Any other unexpected error|
