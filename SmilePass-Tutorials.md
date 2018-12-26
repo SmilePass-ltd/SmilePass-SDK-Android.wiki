@@ -103,6 +103,8 @@ where `documentId` 3 is for driving license. The list of supported documents, th
 | Passport  | 1  | `frontImageUrl` |
 | Driving License  | 3  | `frontImageUrl`, `backImageUrl` |
 
+**Post Multiple Documents-** To post multiple documents, execute this method one by one multiple time with different documentId and images.
+<br/>
 **Note-** For posting images, we support image URLs only. Base64 or any other format is not supported in any feature method. 
 
 ### Step 4. Register with step "selfie"
