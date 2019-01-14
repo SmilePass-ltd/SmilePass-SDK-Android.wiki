@@ -101,6 +101,7 @@ where `documentId` 3 is for driving license. The list of supported documents, th
 | Document  | ID | Required Images |
 | ------------- | :-------------: | ------------- |
 | Passport  | 1  | `frontImageUrl` |
+| Identity Card  | 2  | `frontImageUrl`, `backImageUrl` |
 | Driving License  | 3  | `frontImageUrl`, `backImageUrl` |
 
 **Post Multiple Documents-** To post multiple documents, execute this method one by one multiple time with different documentId and images.
