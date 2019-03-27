@@ -11,13 +11,23 @@ Create an instance of SmilePass rest client and pass a valid API Key as follows:
 ```java
 SmilePassClient smilePassClient = new SmilePassRestClient("{{API_KEY}}");
 ```
-If you want to set server base URL of different environment i.e. dev server during development time,
- you can pass it in second argument as follows:
+
+The default server URL is the production URL.
+If you want to set server base URL of different environment i.e. demo server during development time, you can pass it in second argument as follows:
+
 ```java
 SmilePassClient smilePassClient = new SmilePassRestClient("{{API_KEY}}", "{{SERVER_URL}}");
 ```
-The default server URL is the production URL.
 
+For example, to use our demo server, you can initialize the SDK as follows-
+```java
+SmilePassClient smilePassClient = new SmilePassRestClient("{{API_KEY}}", "https://api-demo.smile-pass.com");
+```
+Where,
+https://api-demo.smile-pass.com
+is the SmilePass demo server URL.
+
+To get API Key of demo server, contact [SmilePass](https://smile-pass.com/contact).
 
 ### Step 2. Handle ClientException
 You need to handle `ClientException` for creating an instance and calling any method of SmilePass-
